@@ -12,6 +12,8 @@
   <OYIncreaseByHundred>+100%</OYIncreaseByHundred>
   <OYDecreaseByTenLabel>Decrease all values by 10%</OYDecreaseByTenLabel>
   <OYDecreaseByTen>-10%</OYDecreaseByTen>
+  <OYDecreaseByHundredLabel>Decrease all values by 100%</OYDecreaseByHundredLabel>
+  <OYDecreaseByHundred>-100%</OYDecreaseByHundred>
   <OYModVersionLabel>Installed mod-version: {0}</OYModVersionLabel>
   <OYNumericInputHelp>Enter a value directly in the numeric field to the right of each slider.</OYNumericInputHelp>
 </LanguageData>
