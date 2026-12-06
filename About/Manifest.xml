@@ -6,6 +6,6 @@
   <incompatibleWith />
   <loadBefore />
   <loadAfter />
-  <manifestUri>https://raw.githubusercontent.com/emipa606/OreYields/master/About/Manifest.xml</manifestUri>
-  <downloadUri>https://github.com/emipa606/OreYields/releases</downloadUri>
+  <manifestUri>https://raw.githubusercontent.com/RimWorldLilly/OreYields/main/About/Manifest.xml</manifestUri>
+  <downloadUri>https://github.com/RimWorldLilly/OreYields/archive/refs/heads/main.zip</downloadUri>
 </Manifest>

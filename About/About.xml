@@ -1,9 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Ore Yields (Continued)</name>
   <packageId>Mlie.OreYields</packageId>
   <author>Neceros</author>
-  <url>https://github.com/emipa606/OreYields</url>
+  <url>https://github.com/RimWorldLilly/OreYields</url>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -18,53 +18,38 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>[img]https://img.litet.net/logos/Info.png[/img]
-Update of Neceros mod
-https://steamcommunity.com/sharedfiles/filedetails/?id=2036872981
-with their approval
+  <description>[b]Ore Yields (Continued)[/b] lets you configure the amount of material produced when mining resource rocks and the mass of the resulting materials.
 
-- Rewrote the mod to use Harmony postfixes instead, hopefully it will not cause any errors with other mods
-- Now works with all minable things, vanilla and modded
+This is a continuation based on [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2036872981]Neceros' original Ore Yields[/url], updated with permission.
 
-[img]https://img.litet.net/logos/Notice.png[/img]
-
-[table]
-    [tr]
-        [td][url=https://discord.gg/h5TY6DA][img]https://img.litet.net/logos/Discord.png[/img][/url][/td]
-        [td][url=https://github.com/emipa606/OreYields][img]https://img.litet.net/logos/Github.png[/img][/url][/td]
-    [/tr]
-    [tr]
-        [td][img]https://img.litet.net/logos/SafeToAdd.png[/img][/td]
-        [td][img]https://img.litet.net/logos/SafeToRemove.png[/img][/td]
-    [/tr]
-[/table]
-
-[img]https://img.litet.net/logos/OriginalDescription.png[/img]
-
-Set how much material drops when you mine it from the world (in the mod settings menu.) Works for silver, gold, steel, plasteel, uranium, jade, and components.
-
-[img]https://img.litet.net/ldroDjl.png[/img]
-
-[strike][b]Japanese[/b] via Proxyer[/strike]
-
-[img]https://img.litet.net/logos/ImageNotFound.png[/img]
-
-[b]My mods:[/b]
-[url=https://steamcommunity.com/id/TheBigN/myworkshopfiles/?appid=294100andp=1andnumperpage=30][img]https://img.litet.net/MD0xY84.png[/img][/url]
-
-[i]MIT License; Copyright (c) 2020 Billy Barnes[/i]
-
-[img]https://img.litet.net/logos/ReportingIssues.png[/img]
+[b]Features[/b]
 [list]
-[*] See if the the error persists if you just have this mod and its requirements active.
-[*] If not, try adding your other mods until it happens again.
-[*] Always post your log using the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404]Log Uploader[/url]
-[*] For best support, please use the Discord-channel for error-reporting.
-[*] Do not report errors by making a discussion-thread, I get no notification of that.
-[*] If you have the solution for a problem, please post it to the GitHub repository.
-[*] Use [url=https://github.com/RimSort/RimSort/releases/latest]RimSort[/url] to sort your mods
+[*] Set a mining-yield multiplier for each resource-rock definition recognized by RimWorld, including resource rocks added by other mods.
+[*] Set a mass multiplier for each material produced by those resource rocks.
+[*] Uses Harmony postfixes to apply the changes while preserving the original game methods.
+[*] The final mining yield remains affected by normal game factors, including the storyteller and the miner's Mining skill.
 [/list]
 
-[url=https://steamcommunity.com/sharedfiles/filedetails/changelog/2374350066][img]https://img.shields.io/github/v/release/emipa606/OreYields?label=latest%20version&amp;style=plastic&amp;color=9f1111&amp;labelColor=black[/img][/url] | RimWorld 1.7 only</description>
+[b]Mod settings[/b]
+The settings window contains separate sections for mining yield and material mass. Each resource rock or material has its own slider.
+
+[list]
+[*] Mining-yield multiplier: 0.00 to 20.00; default 1.00.
+[*] Material-mass multiplier: 0.01 to 5.00; default 1.00.
+[*] Reset: sets all multipliers in the current section to 1.00 (vanilla).
+[*] +10%: adds 0.10 to every multiplier in the current section.
+[*] +100%: adds 1.00 to every multiplier in the current section.
+[*] -10%: multiplies every current multiplier in the section by 0.90.
+[/list]
+
+The +10% and +100% buttons add fixed amounts to the multipliers; they do not multiply the current values by 1.10 or 2.00.
+
+[b]Compatibility[/b]
+RimWorld 1.7 only. Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony 3.0[/url].
+
+[b]Links[/b]
+[url=https://github.com/RimWorldLilly/OreYields]GitHub repository[/url] | [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2374350066]Steam Workshop[/url]
+
+[i]MIT License; Copyright (c) 2020 Billy Barnes. Original mod by Neceros.[/i]</description>
   <modVersion IgnoreIfNoMatchingField="True">1.7.0</modVersion>
 </ModMetaData>

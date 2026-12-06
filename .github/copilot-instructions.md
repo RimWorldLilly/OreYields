@@ -1,69 +1,80 @@
 # GitHub Copilot Instructions for Ore Yields (Continued)
 
-## Mod Overview and Purpose
+## Mod overview
 
-**Mod Name**: Ore Yields (Continued)
+Ore Yields (Continued) is a RimWorld 1.7 mod that provides configurable mining-yield and material-mass multipliers. It is based on Neceros' original mod and retains the package ID used by the continued version.
 
-**Description**: Ore Yields (Continued) is an updated version of the original mod by Neceros. This mod is specifically designed for RimWorld and aims to enhance the mining experience by allowing players to customize the amount of materials dropped when mining various ores. Leveraging Harmony postfixes to ensure better compatibility with other mods, Ore Yields (Continued) now supports all minable resources, whether vanilla or modded. This provides players with greater control and flexibility over resource management in their gameplay experience.
+- Mod name: Ore Yields (Continued)
+- Package ID / Harmony ID: `Mlie.OreYields`
+- Supported RimWorld version: **1.7 only**
+- Required mod: Harmony, package ID `brrainz.harmony`
+- License: MIT — Copyright (c) 2020 Billy Barnes
 
-- **Author**: Neceros (updated with permission by current maintainer)
-- **Package ID**: Mlie.OreYields
-- **License**: MIT License; Copyright (c) 2020 Billy Barnes
+## Current features
 
-## Key Features and Systems
+The mod settings have two independent sections:
 
-- **Adjustable Mining Yields**: Through the mod settings menu, players can set how much material is dropped when mining silver, gold, steel, plasteel, uranium, jade, and components.
-- **Harmony Integration**: Utilizes Harmony postfixes for dynamic, reliable mod integration.
-- **Compatibility**: Works with all minable resources, both from the base game and other mods.
-- **Localization**: Includes Japanese localization provided by Proxyer.
+1. **Mining yield:** one multiplier per resource-rock ThingDef. The supported definitions are discovered from `ThingDef` entries whose `building.isResourceRock` is true.
+2. **Material mass:** one multiplier per mined material ThingDef.
 
-## Coding Patterns and Conventions
+Both sections default to a multiplier of 1.00.
 
-- **C# Coding Conventions**: 
-  - The mod structure follows the standard C# conventions for RimWorld modding.
-  - Naming conventions use PascalCase for class and method names to conform to C# standards and maintain clarity across files.
-  - Comments are used sparingly but purposefully to annotate complex logic or mod-specific implementations.
+Settings controls:
+- Reset sets all values in the current section to 1.00.
+- +10% adds 0.10 to every value in the current section.
+- +100% adds 1.00 to every value in the current section.
+- -10% multiplies each current value by 0.90.
+- Mining-yield slider range: 0.00–20.00.
+- Material-mass slider range: 0.01–5.00.
 
-- **Project Structure**:
-  - All C# files are located within the `Source\YieldPatch` directory.
-  - Each file typically corresponds to a specific Harmony patch or settings initialization component.
+The increase buttons add fixed values to the multipliers. Do not document them as relative multiplication of the current setting.
 
-## XML Integration
+Normal game factors, including storyteller settings and Mining skill, still affect the final mining yield.
 
-While this project primarily focuses on C#, integration with XML is minimal in this mod since it doesn’t involve direct XML def modification. The dynamic aspects, like mining yields, are purely controlled via C# and Harmony patches.
+## Implementation map
 
-## Harmony Patching
+- `SettingsInit.cs`: discovers resource-rock definitions and initializes the saved yield and mass dictionaries.
+- `BuildingProperties_EffectiveMineableYield.cs`: Harmony postfix that applies the configured mining-yield multiplier to `BuildingProperties.EffectiveMineableYield`.
+- `ThingDef_BaseMass.cs`: Harmony postfix that applies the configured multiplier to `ThingDef.BaseMass`.
+- `StatExtension_GetStatValue.cs`: applies the configured multiplier when the requested stat is `StatDefOf.Mass`.
+- `OrePatch_Harmony.cs`: installs the Harmony patches using ID `Mlie.OreYields`.
+- `YieldPatchSettings.cs`: stores and draws both settings sections.
+- `YieldPatchMod.cs`: registers the mod settings and obtains the installed mod version from its manifest.
 
-- **Introduction to Harmony**: Harmony is a library used extensively in RimWorld modding for applying runtime modifications to pre-existing code (usually methods within the game's assemblies).
+Use Harmony postfixes and preserve the original game method behavior. Avoid replacing whole methods when a targeted postfix is sufficient.
 
-- **Postfix Example**: Postfix methods are employed to modify or extend behaviors after the original method execution. This minimizes conflicts by allowing other mods to still execute their logic with greater compatibility.
+## Repository layout
 
-- **Types and Members**:
-  - **OrePatch_Harmony**: Main Harmony patch class for modifying mining yield behaviors.
-  - **Postfix Method Pattern**: Postfix methods are often suffixed with "_Postfix" or documented within classes like `StatExtension_GetStatValue` and `BuildingProperties_EffectiveMineableYield`.
+- `Build.bat`: required build script at the repository root.
+- `About/`: RimWorld metadata, changelog, manifest and ModSync metadata.
+- `1.7/Assemblies/`: game-loadable assemblies.
+- `Languages/`: English, French, German and Simplified Chinese keyed translations.
+- `Source/YieldPatch.slnx`: solution.
+- `Source/YieldPatch/YieldPatch.csproj`: C# project.
+- `Source/YieldPatch/`: C# implementation.
 
-## Suggestions for Copilot
+Do not mistake archived or legacy files under `Source/` for the active project. The active project is `Source/YieldPatch/YieldPatch.csproj`.
 
-- **Harmony Integration**: Utilize Copilot to suggest postfix templates for new methods to extend or modify behaviors without overwriting original methods.
-- **Improving Compatibility**: Ask Copilot for suggestions on how to structure postfixes to handle edge cases with other mods, ensuring higher compatibility.
-- **Code Comments**: Use Copilot to generate comments for the existing codebase where logic could benefit from additional documentation.
-- **Error Handling**: Seek Copilot’s help in suggesting patterns for robust error handling, ensuring the mod gracefully handles exceptions during runtime.
-- **Refactoring Suggestions**: Employ Copilot’s refactoring capabilities to optimize code for readability and maintainability, especially in performance-critical sections like those in mining calculations.
+## Build requirements
 
-For additional support or to report issues, please use the Discord channel mentioned in the mod description and refer to the GitHub repository if you have solutions to bugs.
+- .NET SDK 10
+- RimWorld 1.7
+- Harmony 3.0 installed in the Steam Workshop location expected by `Build.bat`
 
-## Project Solution Guidelines
-- Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
-- Use these in-solution XML files as the primary files for reference and modification.
-- The `.github/copilot-instructions.md` file is included in the solution under the `.github` solution folder, so it should be read/modified from within the solution instead of using paths outside the solution. Update this file once only, as it and the parent-path solution reference point to the same file in this workspace.
-- When making functional changes in this mod, ensure the documented features stay in sync with implementation; use the in-solution `.github` copy as the primary file.
-- In the solution is also a project called Assembly-CSharp, containing a read-only version of the decompiled game source, for reference and debugging purposes.
-- For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
+Run `Build.bat` from the repository root. It builds `Source/YieldPatch/YieldPatch.csproj` in Release mode and verifies the output at `1.7/Assemblies/YieldPatch.dll`.
 
+Keep the existing relative paths and output layout. Do not hardcode a drive letter, a user profile path, or another machine-specific absolute path. Do not remove or omit `Build.bat` when changing the source.
 
-## Hard rules (must follow)
-- Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
-- Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
-- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
-- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+## Localization
 
+Current keyed translations are provided for English, French, German and Simplified Chinese. When adding, renaming or removing a translation key, update all four language files. In particular, keep the +10% and +100% controls available in every translation.
+
+## Contribution and verification rules
+
+- Inspect the relevant implementation before changing documented behavior.
+- Keep the About description, README, changelog, Copilot instructions and translation keys consistent with the actual code.
+- Preserve the package ID, Harmony ID, settings keys and save compatibility unless the requested change requires otherwise.
+- Do not add support claims for RimWorld versions other than 1.7.
+- Do not change project paths, reference paths, target framework or output paths without a concrete need.
+- After C# changes, run the root `Build.bat` when the environment permits. Report clearly if the build or in-game test was not run.
+- Do not claim that the mod was tested in-game unless it actually was.

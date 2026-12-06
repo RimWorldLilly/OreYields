@@ -1,22 +1,48 @@
 name: Bug Report
-description: Report a bug
-title: "A short description"
+description: Report a problem with Ore Yields (Continued) on RimWorld 1.7
+title: "[Bug]: "
 labels: ["bug"]
 assignees: []
 body:
   - type: markdown
     attributes:
       value: |
-        - See if the the error persists if you just have this mod and its requirements active.
-        - If not, try adding your other mods until it happens again.
-        - Always post your log using the [Log Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404)         
+        Before reporting:
+        - Confirm that the issue occurs on RimWorld 1.7.
+        - Test with Ore Yields, Harmony 3.0 and their required dependencies only.
+        - If the issue disappears, re-enable other mods in groups until the conflict returns.
+        - Include a full log. You can upload it with the [RimWorld Log Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404).
 
   - type: input
+    id: rimworld_version
+    attributes:
+      label: RimWorld version
+      description: This repository supports RimWorld 1.7 only.
+      placeholder: e.g. 1.7.x
+    validations:
+      required: true
+
+  - type: input
+    id: mod_version
+    attributes:
+      label: Ore Yields version
+      placeholder: e.g. 1.7.0
+    validations:
+      required: true
+
+  - type: input
+    id: harmony_version
+    attributes:
+      label: Harmony version
+      placeholder: e.g. Harmony 3.0
+    validations:
+      required: true
+
+  - type: textarea
     id: summary
     attributes:
       label: Summary
-      description: Short description of the bug
-      placeholder: e.g. "Crash when opening settings"
+      description: Describe what happened and what you expected to happen.
     validations:
       required: true
 
@@ -24,7 +50,7 @@ body:
     id: steps
     attributes:
       label: Steps to reproduce
-      description: Be as specific as possible
+      description: Provide clear steps to reproduce the issue.
       placeholder: |
         1.
         2.
@@ -36,5 +62,7 @@ body:
     id: loglink
     attributes:
       label: Log link
-      description: A link to the HugsLib log where this happens
-      placeholder: https://gist.github.com/HugsLibRecordKeeper/8ae9197fdff08b4f6e92547583dc4cbb
+      description: Link to a full Player.log or HugsLib log.
+      placeholder: https://gist.github.com/...
+    validations:
+      required: true

@@ -1,23 +1,23 @@
-# Changelog for OreYields
+# Changelog for Ore Yields (Continued)
 
-1.7.0 - Mod updated for 1.7 and passed autotests
+## 1.7.0 — RimWorld 1.7
 
+- Updated the mod for RimWorld 1.7.
+- This repository now contains only the RimWorld 1.7 game-version folder.
+- Kept per-resource-rock mining-yield multipliers and per-material mass multipliers.
+- Added global +10% and +100% adjustment buttons to both settings sections. The buttons add 0.10 and 1.00 respectively to each multiplier.
+- Updated the project and build documentation for the current 1.7 source layout.
 
-1.6.0 - Mod updated for 1.6 and passed autotests
+## Previous game-version history
 
+1.6.0 — Mod updated for 1.6 and passed autotests.
 
-1.5.0 - Mod updated for 1.5 and passed autotests
-Used DeepL to update translations for ChineseSimplified, French, German
+1.5.0 — Mod updated for 1.5 and passed autotests. ChineseSimplified, French and German translations were updated.
 
+1.4.1 — Mod updated for 1.4 and passed autotests.
 
-1.4.1 - Mod updated for 1.4 and passed autotests
+1.0.3.0 — New version of 1SettingsHelper.
 
+1.0.2.0 — Mod updated for 1.3 and passed autotests.
 
-1.0.3.0 - New version of 1SettingsHelper
-
-
-1.0.2.0 - Mod updated for 1.3 and passed autotests
-
-
-1.0.1.0 - Reworked for 1.2 using Harmony
-
+1.0.1.0 — Reworked for 1.2 using Harmony.

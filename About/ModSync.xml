@@ -5,10 +5,10 @@
   <Version>1.7.0</Version>
   <SaveBreaking>False</SaveBreaking>
   <Host name="Github">
-    <Owner>emipa606</Owner>
+    <Owner>RimWorldLilly</Owner>
     <Project>OreYields</Project>
     <AboutDir>About</AboutDir>
     <DownloadFrom>ModSyncMainPage</DownloadFrom>
-    <Branch>master</Branch>
+    <Branch>main</Branch>
   </Host>
 </ModSyncNinjaData>
