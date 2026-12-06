@@ -42,7 +42,7 @@ The settings window contains separate sections for mining yield and material mas
 [*] -10%: multiplies every current multiplier in the section by 0.90.
 [/list]
 
-The +10% and +100% buttons add fixed amounts to the multipliers; they do not multiply the current values by 1.10 or 2.00.
+The increase buttons are +10% and +100%, and add fixed amounts to the multipliers; they do not multiply the current values by 1.10 or 2.00. The decrease section has a -10% button only; no -100% button is implemented.
 
 [b]Compatibility[/b]
 RimWorld 1.7 only. Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony 3.0[/url].

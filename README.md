@@ -42,7 +42,7 @@ The buttons operate on every value in their respective section:
 | +100% | Adds **1.00** to each multiplier |
 | -10% | Multiplies each current multiplier by **0.90** |
 
-The increase buttons add a fixed amount to the multiplier. For example, +10% changes 1.00 to 1.10 and 2.00 to 2.10; it does not multiply the current value by 1.10. Values are kept within the slider's supported range.
+The increase controls are +10% and +100%; they add fixed amounts to the multiplier. For example, +10% changes 1.00 to 1.10 and 2.00 to 2.10; it does not multiply the current value by 1.10. The decrease controls include **-10% only**; there is no -100% button. Values are kept within the slider's supported range.
 
 ## Compatibility
 

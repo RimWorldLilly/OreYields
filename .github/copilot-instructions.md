@@ -19,11 +19,10 @@ The mod settings have two independent sections:
 
 Both sections default to a multiplier of 1.00.
 
-Settings controls:
+Settings controls in each section:
 - Reset sets all values in the current section to 1.00.
-- +10% adds 0.10 to every value in the current section.
-- +100% adds 1.00 to every value in the current section.
-- -10% multiplies each current value by 0.90.
+- Increase buttons: +10% adds 0.10 and +100% adds 1.00 to every value in the current section.
+- Decrease button: -10% multiplies each current value by 0.90. **There is no -100% decrease button.**
 - Mining-yield slider range: 0.00–20.00.
 - Material-mass slider range: 0.01–5.00.
 

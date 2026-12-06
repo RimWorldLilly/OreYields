@@ -5,7 +5,8 @@
 - Updated the mod for RimWorld 1.7.
 - This repository now contains only the RimWorld 1.7 game-version folder.
 - Kept per-resource-rock mining-yield multipliers and per-material mass multipliers.
-- Added global +10% and +100% adjustment buttons to both settings sections. The buttons add 0.10 and 1.00 respectively to each multiplier.
+- Added global increase buttons (+10% and +100%) to both settings sections; they add 0.10 and 1.00 respectively to each multiplier.
+- The decrease control remains -10% only; no -100% decrease button was added.
 - Updated the project and build documentation for the current 1.7 source layout.
 
 ## Previous game-version history
