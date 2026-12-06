@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Ore Yields (Continued)</name>
+  <name>Ore Yields (Continued) by lilly</name>
   <packageId>Mlie.OreYields</packageId>
   <author>Neceros</author>
   <url>https://github.com/RimWorldLilly/OreYields</url>
@@ -58,5 +58,5 @@ RimWorld 1.7 only. Requires [url=https://steamcommunity.com/sharedfiles/filedeta
 [url=https://github.com/RimWorldLilly/OreYields]GitHub repository[/url] | [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2374350066]Steam Workshop[/url]
 
 [i]MIT License; Copyright (c) 2020 Billy Barnes. Original mod by Neceros.[/i]</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.7.2</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.7.55</modVersion>
 </ModMetaData>
