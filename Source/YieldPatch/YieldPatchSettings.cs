@@ -129,11 +129,27 @@ internal class YieldPatchSettings : ModSettings
             UpdateValueBuffers(ModifiedThings, modifiedThingsValueBuffers);
         }
 
-        if (listingStandard.ButtonTextLabeled("OYDecreaseByTenLabel".Translate(), "OYDecreaseByTen".Translate()))
+        var decreaseRect = listingStandard.GetRect(35f);
+        var decreaseLabelWidth = decreaseRect.width - 160f;
+        Widgets.Label(new Rect(decreaseRect.x, decreaseRect.y, decreaseLabelWidth, decreaseRect.height),
+            "OYDecreaseByTenLabel".Translate());
+        if (Widgets.ButtonText(new Rect(decreaseRect.x + decreaseLabelWidth, decreaseRect.y, 75f, decreaseRect.height),
+                "OYDecreaseByTen".Translate()))
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
                 ModifiedThings[keys[num]] = Math.Max(0f, ModifiedThings[keys[num]] * 0.9f);
+            }
+
+            UpdateValueBuffers(ModifiedThings, modifiedThingsValueBuffers);
+        }
+
+        if (Widgets.ButtonText(new Rect(decreaseRect.x + decreaseLabelWidth + 80f, decreaseRect.y, 75f, decreaseRect.height),
+                "OYDecreaseByHundred".Translate()))
+        {
+            for (var num = keys.Count - 1; num >= 0; num--)
+            {
+                ModifiedThings[keys[num]] = 0f;
             }
 
             UpdateValueBuffers(ModifiedThings, modifiedThingsValueBuffers);
@@ -194,11 +210,27 @@ internal class YieldPatchSettings : ModSettings
             UpdateValueBuffers(ModifiedMass, modifiedMassValueBuffers);
         }
 
-        if (listingStandard.ButtonTextLabeled("OYDecreaseByTenLabel".Translate(), "OYDecreaseByTen".Translate()))
+        decreaseRect = listingStandard.GetRect(35f);
+        decreaseLabelWidth = decreaseRect.width - 160f;
+        Widgets.Label(new Rect(decreaseRect.x, decreaseRect.y, decreaseLabelWidth, decreaseRect.height),
+            "OYDecreaseByTenLabel".Translate());
+        if (Widgets.ButtonText(new Rect(decreaseRect.x + decreaseLabelWidth, decreaseRect.y, 75f, decreaseRect.height),
+                "OYDecreaseByTen".Translate()))
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
                 ModifiedMass[keys[num]] = Math.Max(LowValue, ModifiedMass[keys[num]] * 0.9f);
+            }
+
+            UpdateValueBuffers(ModifiedMass, modifiedMassValueBuffers);
+        }
+
+        if (Widgets.ButtonText(new Rect(decreaseRect.x + decreaseLabelWidth + 80f, decreaseRect.y, 75f, decreaseRect.height),
+                "OYDecreaseByHundred".Translate()))
+        {
+            for (var num = keys.Count - 1; num >= 0; num--)
+            {
+                ModifiedMass[keys[num]] = LowValue;
             }
 
             UpdateValueBuffers(ModifiedMass, modifiedMassValueBuffers);
