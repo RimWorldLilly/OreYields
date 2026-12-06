@@ -59,27 +59,25 @@ internal class YieldPatchSettings : ModSettings
             }
         }
 
-        if (listingStandard.ButtonTextLabeled("OYIncreaseByTenLabel".Translate(), "OYIncreaseByTen".Translate()))
+        var increaseRect = listingStandard.GetRect(35f);
+        var increaseLabelWidth = increaseRect.width - 160f;
+        Widgets.Label(new Rect(increaseRect.x, increaseRect.y, increaseLabelWidth, increaseRect.height),
+            "OYIncreaseByTenLabel".Translate());
+        if (Widgets.ButtonText(new Rect(increaseRect.x + increaseLabelWidth, increaseRect.y, 75f, increaseRect.height),
+                "OYIncreaseByTen".Translate()))
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedThings[keys[num]] += 0.1f;
-                if (ModifiedThings[keys[num]] > MaxYieldValue)
-                {
-                    ModifiedThings[keys[num]] = MaxYieldValue;
-                }
+                ModifiedThings[keys[num]] = Math.Min(MaxYieldValue, ModifiedThings[keys[num]] + 0.1f);
             }
         }
 
-        if (listingStandard.ButtonTextLabeled("OYIncreaseByHundredLabel".Translate(), "OYIncreaseByHundred".Translate()))
+        if (Widgets.ButtonText(new Rect(increaseRect.x + increaseLabelWidth + 80f, increaseRect.y, 75f, increaseRect.height),
+                "OYIncreaseByHundred".Translate()))
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedThings[keys[num]] += 1f;
-                if (ModifiedThings[keys[num]] > MaxYieldValue)
-                {
-                    ModifiedThings[keys[num]] = MaxYieldValue;
-                }
+                ModifiedThings[keys[num]] = Math.Min(MaxYieldValue, ModifiedThings[keys[num]] + 1f);
             }
         }
 
@@ -115,27 +113,25 @@ internal class YieldPatchSettings : ModSettings
             }
         }
 
-        if (listingStandard.ButtonTextLabeled("OYIncreaseByTenLabel".Translate(), "OYIncreaseByTen".Translate()))
+        increaseRect = listingStandard.GetRect(35f);
+        increaseLabelWidth = increaseRect.width - 160f;
+        Widgets.Label(new Rect(increaseRect.x, increaseRect.y, increaseLabelWidth, increaseRect.height),
+            "OYIncreaseByTenLabel".Translate());
+        if (Widgets.ButtonText(new Rect(increaseRect.x + increaseLabelWidth, increaseRect.y, 75f, increaseRect.height),
+                "OYIncreaseByTen".Translate()))
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedMass[keys[num]] += 0.1f;
-                if (ModifiedMass[keys[num]] > MaxMassValue)
-                {
-                    ModifiedMass[keys[num]] = MaxMassValue;
-                }
+                ModifiedMass[keys[num]] = Math.Min(MaxMassValue, ModifiedMass[keys[num]] + 0.1f);
             }
         }
 
-        if (listingStandard.ButtonTextLabeled("OYIncreaseByHundredLabel".Translate(), "OYIncreaseByHundred".Translate()))
+        if (Widgets.ButtonText(new Rect(increaseRect.x + increaseLabelWidth + 80f, increaseRect.y, 75f, increaseRect.height),
+                "OYIncreaseByHundred".Translate()))
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedMass[keys[num]] += 1f;
-                if (ModifiedMass[keys[num]] > MaxMassValue)
-                {
-                    ModifiedMass[keys[num]] = MaxMassValue;
-                }
+                ModifiedMass[keys[num]] = Math.Min(MaxMassValue, ModifiedMass[keys[num]] + 1f);
             }
         }
 
