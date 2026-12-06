@@ -13,6 +13,8 @@
   <OYIncreaseByHundred>+100%</OYIncreaseByHundred>
   <OYDecreaseByTenLabel>Alle Werte um 10 % verringern</OYDecreaseByTenLabel>
   <OYDecreaseByTen>-10%</OYDecreaseByTen>
+  <OYDecreaseByHundredLabel>Alle Werte um 100 % verringern</OYDecreaseByHundredLabel>
+  <OYDecreaseByHundred>-100%
   <OYModVersionLabel>Installierte Mod-Version: {0}</OYModVersionLabel>
   <OYNumericInputHelp>Geben Sie den Wert direkt in das Zahlenfeld rechts neben jedem Schieberegler ein.</OYNumericInputHelp>
 </LanguageData>
