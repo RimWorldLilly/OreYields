@@ -8,6 +8,8 @@
   <OYReset>Reset</OYReset>
   <OYIncreaseByTenLabel>Increase all values by 10%</OYIncreaseByTenLabel>
   <OYIncreaseByTen>+10%</OYIncreaseByTen>
+  <OYIncreaseByHundredLabel>Increase all values by 100%</OYIncreaseByHundredLabel>
+  <OYIncreaseByHundred>+100%</OYIncreaseByHundred>
   <OYDecreaseByTenLabel>Decrease all values by 10%</OYDecreaseByTenLabel>
   <OYDecreaseByTen>-10%</OYDecreaseByTen>
   <OYModVersionLabel>Installed mod-version: {0}</OYModVersionLabel>
