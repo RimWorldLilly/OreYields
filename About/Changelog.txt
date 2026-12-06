@@ -1,5 +1,11 @@
 # Changelog for Ore Yields (Continued)
 
+## 1.7.2 — RimWorld 1.7
+
+- Added a global -100% decrease button to both mining-yield and material-mass settings.
+- The -100% button sets mining-yield multipliers to 0.00 and material-mass multipliers to the minimum allowed value of 0.01.
+- Added translations for the new button in English, Korean, Simplified Chinese, French, and German.
+
 ## 1.7.1 — RimWorld 1.7
 
 - Increased the maximum mining-yield multiplier from 20.00 to 100.00.
