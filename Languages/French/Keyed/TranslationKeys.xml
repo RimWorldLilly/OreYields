@@ -14,4 +14,5 @@
   <OYDecreaseByTenLabel>Diminuer toutes les valeurs de 10 %</OYDecreaseByTenLabel>
   <OYDecreaseByTen>-10%</OYDecreaseByTen>
   <OYModVersionLabel>Version du mod installée : {0}</OYModVersionLabel>
+  <OYNumericInputHelp>Saisissez directement une valeur dans le champ numérique situé à droite de chaque curseur.</OYNumericInputHelp>
 </LanguageData>

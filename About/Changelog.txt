@@ -1,5 +1,12 @@
 # Changelog for Ore Yields (Continued)
 
+## 1.7.1 — RimWorld 1.7
+
+- Increased the maximum mining-yield multiplier from 20.00 to 100.00.
+- Increased the maximum material-mass multiplier from 5.00 to 100.00.
+- Added a numeric input field to the right of every slider; direct input uses the same limits as the slider.
+- Added Korean mod-settings localization and Korean usage instructions.
+
 ## 1.7.0 — RimWorld 1.7
 
 - Updated the mod for RimWorld 1.7.

@@ -10,26 +10,29 @@ This repository is the RimWorld 1.7 version of the continued mod, based on Necer
 - **Material mass multipliers:** Configure the mass multiplier for each material produced by those resource rocks.
 - **Harmony patches:** Changes are applied through Harmony postfixes instead of replacing the original game methods.
 - **Per-material settings:** Each resource rock and material has its own saved multiplier.
+- **Direct numeric input:** Enter a multiplier in the numeric field to the right of each slider.
 
 The final mining yield is still affected by normal game factors such as the storyteller and the miner's Mining skill.
 
 ## Mod settings
 
-Open the **Ore Yields** mod settings to configure two groups of values:
+Open the **Ore Yields** mod settings to configure two groups of values.
 
 ### Mining yield
 
-Each resource rock has a slider that controls its mining-yield multiplier.
+Each resource rock has a slider and a numeric input field to its right.
 
-- Range: **0.00–20.00**
+- Range: **0.00–100.00**
 - Default: **1.00** (vanilla value)
 
 ### Material mass
 
-Each mined material has a slider that controls its Mass value.
+Each mined material has a slider and a numeric input field to its right.
 
-- Range: **0.01–5.00**
+- Range: **0.01–100.00**
 - Default: **1.00** (vanilla value)
+
+The slider and numeric field control the same value. Values entered directly are clamped to the same minimum and maximum as the slider.
 
 ### Global adjustment buttons
 
@@ -42,7 +45,7 @@ The buttons operate on every value in their respective section:
 | +100% | Adds **1.00** to each multiplier |
 | -10% | Multiplies each current multiplier by **0.90** |
 
-The increase controls are +10% and +100%; they add fixed amounts to the multiplier. For example, +10% changes 1.00 to 1.10 and 2.00 to 2.10; it does not multiply the current value by 1.10. The decrease controls include **-10% only**; there is no -100% button. Values are kept within the slider's supported range.
+The increase controls are +10% and +100%; they add fixed amounts to the multiplier. For example, +10% changes 1.00 to 1.10 and 2.00 to 2.10; it does not multiply the current value by 1.10. The decrease control is **-10% only**. Slider and numeric-field input both enforce the ranges listed above.
 
 ## Compatibility
 
@@ -78,6 +81,26 @@ Run `Build.bat` from the mod root (double-clicking it is sufficient). It checks 
 ```
 
 The C# project targets `net10.0`. Do not hardcode a personal drive letter or user-specific installation path in the project or build script.
+
+## 한국어 안내
+
+Ore Yields는 채굴 가능한 광맥의 산출량 배율과 채굴된 재료의 무게 배율을 각각 설정하는 모드입니다. RimWorld 1.7 전용이며 Harmony 3.0이 필요합니다.
+
+### 설정 방법
+
+모드 설정에서 광맥별 산출량과 재료별 무게를 조절할 수 있습니다.
+
+- **채굴 산출량 배율:** 0.00배부터 **100.00배**까지 설정할 수 있습니다. 기본값은 1.00배입니다.
+- **재료 무게 배율:** 0.01배부터 **100.00배**까지 설정할 수 있습니다. 기본값은 1.00배입니다.
+- 각 항목은 슬라이더로 조절하거나 **슬라이더 오른쪽 숫자 입력칸에 값을 직접 입력**할 수 있습니다. 직접 입력한 값도 해당 항목의 최소·최대 범위로 제한됩니다.
+- **초기화:** 해당 영역의 모든 배율을 1.00으로 되돌립니다.
+- **+10%:** 모든 배율에 0.10을 더합니다.
+- **+100%:** 모든 배율에 1.00을 더합니다.
+- **-10%:** 현재 배율에 0.90을 곱합니다.
+
+증가 버튼은 현재 값에 일정량을 더하는 방식입니다. 예를 들어 2.00배에서 +10%를 누르면 2.10배가 됩니다. 산출량과 재료 무게 모두 최대 100배까지 설정할 수 있습니다.
+
+최종 채굴 산출량은 이야기꾼 설정과 림의 채굴 기술 등 기본 게임 요소에도 영향을 받습니다.
 
 ## Credits and license
 

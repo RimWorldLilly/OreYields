@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -11,12 +11,15 @@ namespace YieldPatch;
 /// </summary>
 internal class YieldPatchSettings : ModSettings
 {
-    private const float MaxYieldValue = 20f;
-    private const float MaxMassValue = 5f;
+    private const float MaxYieldValue = 100f;
+    private const float MaxMassValue = 100f;
 
     public const float BaseValue = 1f;
     private const float LowValue = 0.01f;
     private static Vector2 scrollPosition = Vector2.zero;
+    private readonly Dictionary<string, string> modifiedThingsValueBuffers = new();
+    private readonly Dictionary<string, string> modifiedMassValueBuffers = new();
+
     public Dictionary<string, float> ModifiedMass = new();
     public Dictionary<string, float> ModifiedThings = new();
     public float UraniumMultiplier = 1f;
@@ -38,6 +41,44 @@ internal class YieldPatchSettings : ModSettings
             ref modifiedMassKeys, ref modifiedMassValues);
     }
 
+    private static float DrawMultiplierRow(
+        Rect rowRect,
+        string key,
+        float value,
+        float minimum,
+        float maximum,
+        string label,
+        Dictionary<string, string> valueBuffers)
+    {
+        const float inputWidth = 82f;
+        const float spacing = 8f;
+
+        var sliderRect = new Rect(rowRect.x, rowRect.y, rowRect.width - inputWidth - spacing, rowRect.height);
+        var inputRect = new Rect(rowRect.xMax - inputWidth, rowRect.y, inputWidth, rowRect.height);
+
+        var previousValue = value;
+        value = Widgets.HorizontalSlider(sliderRect, value, minimum, maximum, false, label, null, null, 0.01f);
+
+        if (!valueBuffers.TryGetValue(key, out var buffer) || !Mathf.Approximately(previousValue, value))
+        {
+            buffer = value.ToString("0.##");
+        }
+
+        Widgets.TextFieldNumeric<float>(inputRect, ref value, ref buffer, minimum, maximum);
+        valueBuffers[key] = buffer;
+        return value;
+    }
+
+    private static void UpdateValueBuffers(
+        Dictionary<string, float> values,
+        Dictionary<string, string> valueBuffers)
+    {
+        foreach (var pair in values)
+        {
+            valueBuffers[pair.Key] = pair.Value.ToString("0.##");
+        }
+    }
+
     public void DoSettingsWindowContents(Rect inRect)
     {
         var keys = ModifiedThings.Keys.ToList();
@@ -50,6 +91,7 @@ internal class YieldPatchSettings : ModSettings
         listingStandard.Label("OYTitleOne".Translate());
         listingStandard.Label("OYTitleTwo".Translate());
         listingStandard.Label("OYTitleThree".Translate());
+        listingStandard.Label("OYNumericInputHelp".Translate());
         listingStandard.Gap();
         if (listingStandard.ButtonTextLabeled("OYResetLabel".Translate(), "Reset".Translate()))
         {
@@ -57,6 +99,8 @@ internal class YieldPatchSettings : ModSettings
             {
                 ModifiedThings[keys[num]] = BaseValue;
             }
+
+            UpdateValueBuffers(ModifiedThings, modifiedThingsValueBuffers);
         }
 
         var increaseRect = listingStandard.GetRect(35f);
@@ -70,6 +114,8 @@ internal class YieldPatchSettings : ModSettings
             {
                 ModifiedThings[keys[num]] = Math.Min(MaxYieldValue, ModifiedThings[keys[num]] + 0.1f);
             }
+
+            UpdateValueBuffers(ModifiedThings, modifiedThingsValueBuffers);
         }
 
         if (Widgets.ButtonText(new Rect(increaseRect.x + increaseLabelWidth + 80f, increaseRect.y, 75f, increaseRect.height),
@@ -79,24 +125,31 @@ internal class YieldPatchSettings : ModSettings
             {
                 ModifiedThings[keys[num]] = Math.Min(MaxYieldValue, ModifiedThings[keys[num]] + 1f);
             }
+
+            UpdateValueBuffers(ModifiedThings, modifiedThingsValueBuffers);
         }
 
         if (listingStandard.ButtonTextLabeled("OYDecreaseByTenLabel".Translate(), "OYDecreaseByTen".Translate()))
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedThings[keys[num]] *= 0.9f;
+                ModifiedThings[keys[num]] = Math.Max(0f, ModifiedThings[keys[num]] * 0.9f);
             }
+
+            UpdateValueBuffers(ModifiedThings, modifiedThingsValueBuffers);
         }
 
         for (var num = keys.Count - 1; num >= 0; num--)
         {
             var thing = DefDatabase<ThingDef>.GetNamed(keys[num]);
-            var value = ModifiedThings[keys[num]];
-            value = Widgets.HorizontalSlider(listingStandard.GetRect(35f), value, 0, MaxYieldValue, false,
-                $"{thing.label.CapitalizeFirst()}: {Math.Round(thing.building.mineableYield * value, 0)}", null, null,
-                0.01f);
-            ModifiedThings[keys[num]] = value;
+            ModifiedThings[keys[num]] = DrawMultiplierRow(
+                listingStandard.GetRect(35f),
+                keys[num],
+                ModifiedThings[keys[num]],
+                0f,
+                MaxYieldValue,
+                $"{thing.label.CapitalizeFirst()}: {Math.Round(thing.building.mineableYield * ModifiedThings[keys[num]], 0)}",
+                modifiedThingsValueBuffers);
         }
 
         listingStandard.GapLine();
@@ -111,6 +164,8 @@ internal class YieldPatchSettings : ModSettings
             {
                 ModifiedMass[keys[num]] = BaseValue;
             }
+
+            UpdateValueBuffers(ModifiedMass, modifiedMassValueBuffers);
         }
 
         increaseRect = listingStandard.GetRect(35f);
@@ -124,6 +179,8 @@ internal class YieldPatchSettings : ModSettings
             {
                 ModifiedMass[keys[num]] = Math.Min(MaxMassValue, ModifiedMass[keys[num]] + 0.1f);
             }
+
+            UpdateValueBuffers(ModifiedMass, modifiedMassValueBuffers);
         }
 
         if (Widgets.ButtonText(new Rect(increaseRect.x + increaseLabelWidth + 80f, increaseRect.y, 75f, increaseRect.height),
@@ -133,28 +190,31 @@ internal class YieldPatchSettings : ModSettings
             {
                 ModifiedMass[keys[num]] = Math.Min(MaxMassValue, ModifiedMass[keys[num]] + 1f);
             }
+
+            UpdateValueBuffers(ModifiedMass, modifiedMassValueBuffers);
         }
 
         if (listingStandard.ButtonTextLabeled("OYDecreaseByTenLabel".Translate(), "OYDecreaseByTen".Translate()))
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedMass[keys[num]] *= 0.9f;
-                if (ModifiedMass[keys[num]] < LowValue)
-                {
-                    ModifiedMass[keys[num]] = LowValue;
-                }
+                ModifiedMass[keys[num]] = Math.Max(LowValue, ModifiedMass[keys[num]] * 0.9f);
             }
+
+            UpdateValueBuffers(ModifiedMass, modifiedMassValueBuffers);
         }
 
         for (var num = keys.Count - 1; num >= 0; num--)
         {
             var thing = DefDatabase<ThingDef>.GetNamed(keys[num]);
-            var value = ModifiedMass[keys[num]];
-            value = Widgets.HorizontalSlider(listingStandard.GetRect(35f), value, LowValue, MaxMassValue, false,
-                $"{thing.label.CapitalizeFirst()}: {Math.Max(LowValue / 10, thing.BaseMass)}", null, null,
-                0.01f);
-            ModifiedMass[keys[num]] = value;
+            ModifiedMass[keys[num]] = DrawMultiplierRow(
+                listingStandard.GetRect(35f),
+                keys[num],
+                ModifiedMass[keys[num]],
+                LowValue,
+                MaxMassValue,
+                $"{thing.label.CapitalizeFirst()}: {Math.Max(LowValue / 10, thing.BaseMass)}",
+                modifiedMassValueBuffers);
         }
 
         if (YieldPatchMod.CurrentVersion != null)

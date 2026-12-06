@@ -7,6 +7,7 @@ Ore Yields (Continued) is a RimWorld 1.7 mod that provides configurable mining-y
 - Mod name: Ore Yields (Continued)
 - Package ID / Harmony ID: `Mlie.OreYields`
 - Supported RimWorld version: **1.7 only**
+- Current mod version: **1.7.1**
 - Required mod: Harmony, package ID `brrainz.harmony`
 - License: MIT — Copyright (c) 2020 Billy Barnes
 
@@ -22,9 +23,10 @@ Both sections default to a multiplier of 1.00.
 Settings controls in each section:
 - Reset sets all values in the current section to 1.00.
 - Increase buttons: +10% adds 0.10 and +100% adds 1.00 to every value in the current section.
-- Decrease button: -10% multiplies each current value by 0.90. **There is no -100% decrease button.**
-- Mining-yield slider range: 0.00–20.00.
-- Material-mass slider range: 0.01–5.00.
+- Decrease button: -10% multiplies each current value by 0.90.
+- Mining-yield slider and numeric field range: 0.00–100.00.
+- Material-mass slider and numeric field range: 0.01–100.00.
+- Every slider has a numeric field immediately to its right. Both controls edit the same value; numeric input must use the same minimum and maximum as its slider.
 
 The increase buttons add fixed values to the multipliers. Do not document them as relative multiplication of the current setting.
 
@@ -37,7 +39,7 @@ Normal game factors, including storyteller settings and Mining skill, still affe
 - `ThingDef_BaseMass.cs`: Harmony postfix that applies the configured multiplier to `ThingDef.BaseMass`.
 - `StatExtension_GetStatValue.cs`: applies the configured multiplier when the requested stat is `StatDefOf.Mass`.
 - `OrePatch_Harmony.cs`: installs the Harmony patches using ID `Mlie.OreYields`.
-- `YieldPatchSettings.cs`: stores and draws both settings sections.
+- `YieldPatchSettings.cs`: stores and draws both settings sections, keeps the text-entry buffers in sync when sliders or bulk buttons change values, and clamps direct input to the matching slider limits.
 - `YieldPatchMod.cs`: registers the mod settings and obtains the installed mod version from its manifest.
 
 Use Harmony postfixes and preserve the original game method behavior. Avoid replacing whole methods when a targeted postfix is sufficient.
@@ -47,7 +49,7 @@ Use Harmony postfixes and preserve the original game method behavior. Avoid repl
 - `Build.bat`: required build script at the repository root.
 - `About/`: RimWorld metadata, changelog, manifest and ModSync metadata.
 - `1.7/Assemblies/`: game-loadable assemblies.
-- `Languages/`: English, French, German and Simplified Chinese keyed translations.
+- `Languages/`: English, French, German, Simplified Chinese and Korean keyed translations.
 - `Source/YieldPatch.slnx`: solution.
 - `Source/YieldPatch/YieldPatch.csproj`: C# project.
 - `Source/YieldPatch/`: C# implementation.
@@ -66,7 +68,7 @@ Keep the existing relative paths and output layout. Do not hardcode a drive lett
 
 ## Localization
 
-Current keyed translations are provided for English, French, German and Simplified Chinese. When adding, renaming or removing a translation key, update all four language files. In particular, keep the +10% and +100% controls available in every translation.
+Current keyed translations are provided for English, French, German, Simplified Chinese and Korean. When adding, renaming or removing a translation key, update all five language files. Keep the numeric-input help text and all adjustment controls translated.
 
 ## Contribution and verification rules
 
@@ -74,6 +76,7 @@ Current keyed translations are provided for English, French, German and Simplifi
 - Keep the About description, README, changelog, Copilot instructions and translation keys consistent with the actual code.
 - Preserve the package ID, Harmony ID, settings keys and save compatibility unless the requested change requires otherwise.
 - Do not add support claims for RimWorld versions other than 1.7.
+- Keep the README and About description available in Korean as well as English.
 - Do not change project paths, reference paths, target framework or output paths without a concrete need.
 - After C# changes, run the root `Build.bat` when the environment permits. Report clearly if the build or in-game test was not run.
 - Do not claim that the mod was tested in-game unless it actually was.
