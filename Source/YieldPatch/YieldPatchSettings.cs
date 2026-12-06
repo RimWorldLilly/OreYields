@@ -63,7 +63,19 @@ internal class YieldPatchSettings : ModSettings
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedThings[keys[num]] *= 1.1f;
+                ModifiedThings[keys[num]] += 0.1f;
+                if (ModifiedThings[keys[num]] > MaxYieldValue)
+                {
+                    ModifiedThings[keys[num]] = MaxYieldValue;
+                }
+            }
+        }
+
+        if (listingStandard.ButtonTextLabeled("OYIncreaseByHundredLabel".Translate(), "OYIncreaseByHundred".Translate()))
+        {
+            for (var num = keys.Count - 1; num >= 0; num--)
+            {
+                ModifiedThings[keys[num]] += 1f;
                 if (ModifiedThings[keys[num]] > MaxYieldValue)
                 {
                     ModifiedThings[keys[num]] = MaxYieldValue;
@@ -107,7 +119,19 @@ internal class YieldPatchSettings : ModSettings
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedMass[keys[num]] *= 1.1f;
+                ModifiedMass[keys[num]] += 0.1f;
+                if (ModifiedMass[keys[num]] > MaxMassValue)
+                {
+                    ModifiedMass[keys[num]] = MaxMassValue;
+                }
+            }
+        }
+
+        if (listingStandard.ButtonTextLabeled("OYIncreaseByHundredLabel".Translate(), "OYIncreaseByHundred".Translate()))
+        {
+            for (var num = keys.Count - 1; num >= 0; num--)
+            {
+                ModifiedMass[keys[num]] += 1f;
                 if (ModifiedMass[keys[num]] > MaxMassValue)
                 {
                     ModifiedMass[keys[num]] = MaxMassValue;
