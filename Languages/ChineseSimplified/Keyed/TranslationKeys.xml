@@ -13,6 +13,8 @@
   <OYIncreaseByHundred>+100%</OYIncreaseByHundred>
   <OYDecreaseByTenLabel>将所有数值降低 10%</OYDecreaseByTenLabel>
   <OYDecreaseByTen>-10%</OYDecreaseByTen>
+  <OYDecreaseByHundredLabel>将所有数值降低 100%</OYDecreaseByHundredLabel>
+  <OYDecreaseByHundred>-100%</OYDecreaseByHundred>
   <OYModVersionLabel>已安装的模组版本：{0}</OYModVersionLabel>
   <OYNumericInputHelp>可直接在每个滑块右侧的数字输入框中输入数值。</OYNumericInputHelp>
 </LanguageData>
