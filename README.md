@@ -44,8 +44,9 @@ The buttons operate on every value in their respective section:
 | +10% | Adds **0.10** to each multiplier |
 | +100% | Adds **1.00** to each multiplier |
 | -10% | Multiplies each current multiplier by **0.90** |
+| -100% | Sets mining-yield multipliers to **0.00** and material-mass multipliers to their minimum **0.01** |
 
-The increase controls are +10% and +100%; they add fixed amounts to the multiplier. For example, +10% changes 1.00 to 1.10 and 2.00 to 2.10; it does not multiply the current value by 1.10. The decrease control is **-10% only**. Slider and numeric-field input both enforce the ranges listed above.
+The increase controls are +10% and +100%; they add fixed amounts to the multiplier. For example, +10% changes 1.00 to 1.10 and 2.00 to 2.10; it does not multiply the current value by 1.10. The -10% button multiplies the current value by 0.90. The -100% button reduces values to zero; material mass is clamped to its minimum of 0.01 because its allowed range does not include zero. Slider and numeric-field input both enforce the ranges listed above.
 
 ## Compatibility
 
@@ -97,6 +98,7 @@ Ore Yields는 채굴 가능한 광맥의 산출량 배율과 채굴된 재료의
 - **+10%:** 모든 배율에 0.10을 더합니다.
 - **+100%:** 모든 배율에 1.00을 더합니다.
 - **-10%:** 현재 배율에 0.90을 곱합니다.
+- **-100%:** 채굴 산출량 배율은 0.00으로, 재료 무게 배율은 최소값인 0.01로 설정합니다. 무게 배율은 0이 허용되지 않아 최소값으로 제한됩니다.
 
 증가 버튼은 현재 값에 일정량을 더하는 방식입니다. 예를 들어 2.00배에서 +10%를 누르면 2.10배가 됩니다. 산출량과 재료 무게 모두 최대 100배까지 설정할 수 있습니다.
 
