@@ -7,7 +7,7 @@ Ore Yields (Continued) is a RimWorld 1.7 mod that provides configurable mining-y
 - Mod name: Ore Yields (Continued)
 - Package ID / Harmony ID: `Mlie.OreYields`
 - Supported RimWorld version: **1.7 only**
-- Current mod version: **1.7.1**
+- Current mod version: **1.7.2**
 - Required mod: Harmony, package ID `brrainz.harmony`
 - License: MIT — Copyright (c) 2020 Billy Barnes
 
@@ -23,7 +23,7 @@ Both sections default to a multiplier of 1.00.
 Settings controls in each section:
 - Reset sets all values in the current section to 1.00.
 - Increase buttons: +10% adds 0.10 and +100% adds 1.00 to every value in the current section.
-- Decrease button: -10% multiplies each current value by 0.90.
+- Decrease buttons: -10% multiplies each current value by 0.90; -100% sets each value to its section minimum (0.00 mining yield, 0.01 material mass).
 - Mining-yield slider and numeric field range: 0.00–100.00.
 - Material-mass slider and numeric field range: 0.01–100.00.
 - Every slider has a numeric field immediately to its right. Both controls edit the same value; numeric input must use the same minimum and maximum as its slider.

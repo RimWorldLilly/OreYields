@@ -2,7 +2,7 @@
 
 Ore Yields lets you configure the amount of material produced by mining resource rocks and the mass of the resulting materials.
 
-This repository is the RimWorld 1.7 version of the continued mod, based on Neceros' original work and updated with permission.
+This repository is the RimWorld 1.7 version of the continued mod, based on Neceros' original work and updated with permission. **Current mod version: 1.7.2.**
 
 ## Features
 
