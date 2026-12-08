@@ -1,8 +1,12 @@
-# Ore Yields (Continued)
+# Ore Yields (Lilly Edition)
 
 Ore Yields lets you configure the amount of material produced by mining resource rocks and the mass of the resulting materials.
 
-This repository is the RimWorld 1.7 version of the continued mod, based on Neceros' original work and updated with permission. **Current mod version: 1.7.2.**
+This repository contains the RimWorld 1.7 Lilly Edition, based on **Neceros'** original mod and the continued work distributed by **Mlie**.
+
+- Original mod: [Ore Yields by Neceros](https://steamcommunity.com/sharedfiles/filedetails/?id=2036872981)
+- Continued Workshop page: [Ore Yields (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2374350066)
+- Current mod version: **1.7.2**
 
 ## Features
 
@@ -63,7 +67,9 @@ Older game-version folders have been removed from this repository. Do not instal
 1. Download or clone this repository.
 2. Place the mod folder inside `RimWorld/Mods/`.
 3. Make sure the mod contains the `About/` and `1.7/` folders.
-4. Enable Harmony and then Ore Yields in the RimWorld mod list.
+4. Enable Harmony and **Ore Yields (Lilly Edition)** in the RimWorld mod list.
+
+This edition uses the package ID `lilly.oreyields`. It is a separately packaged edition; it does not share the package ID used by other distributions of Ore Yields. Avoid enabling multiple editions simultaneously unless separate mod identities are intended.
 
 ## Building from source
 
@@ -106,6 +112,9 @@ Ore Yields는 채굴 가능한 광맥의 산출량 배율과 채굴된 재료의
 
 ## Credits and license
 
-- Original mod: [Ore Yields by Neceros](https://steamcommunity.com/sharedfiles/filedetails/?id=2036872981)
-- Original continued workshop page: [Ore Yields (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2374350066)
-- License: MIT — Copyright (c) 2020 Billy Barnes
+- Original mod: **Neceros** — Ore Yields.
+- Continued work: **Mlie**.
+- Lilly Edition: independently packaged and maintained in this repository by Lilly.
+- License: MIT. See [LICENSE.md](LICENSE.md) for the retained copyright and license notices.
+
+When redistributing this mod or substantial portions of its source, retain all applicable copyright and license notices from the original and continued work.
