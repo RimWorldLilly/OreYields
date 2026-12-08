@@ -18,7 +18,7 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>Ore Yields (Lilly Edition) lets you configure the amount of material produced when mining resource rocks and the mass of the resulting materials.
+  <description>Ore Yields lets you configure the amount of material produced when mining resource rocks and the mass of the resulting materials.
 
 Features:
 - Configure a mining-yield multiplier for each resource-rock definition recognized by RimWorld, including resource rocks added by other mods.
@@ -28,8 +28,23 @@ Features:
 
 The final mining yield remains affected by normal game factors, including the storyteller and the miner's Mining skill.
 
-This edition is based on the original Ore Yields mod by Neceros and the continued work distributed by Mlie. Original authorship and copyright notices are retained in the repository license.
+Compatibility and requirements:
+- This Lilly Edition supports RimWorld 1.7 only.
+- Requires Harmony 3.0 for RimWorld 1.7.
+- Package ID: lilly.oreyields.
 
-Requires Harmony 3.0 for RimWorld 1.7.</description>
+Project history and source attribution:
+- Original mod author: Neceros.
+- Original Steam Workshop page: https://steamcommunity.com/sharedfiles/filedetails/?id=2036872981
+- Original source repository: https://github.com/Neceros/OreYields
+- Continued work: Mlie.
+- Continued Steam Workshop page: https://steamcommunity.com/sharedfiles/filedetails/?id=2374350066
+- Continued source repository: https://github.com/emipa606/OreYields
+- Lilly Edition repository: https://github.com/RimWorldLilly/OreYields
+
+This is a separately packaged Lilly Edition based on Neceros' original Ore Yields mod and the subsequent continuation work by Mlie. The continued edition states that it is an update of the original mod with the original author's approval. This Lilly Edition is not the original or continued Workshop distribution and does not imply endorsement of this separately packaged edition.
+
+License:
+The original and continued source notices are retained under the MIT License. See LICENSE.md for the copyright notices and license terms. Changes and separate packaging have been made for this Lilly Edition.</description>
   <modVersion IgnoreIfNoMatchingField="True">1.7.55</modVersion>
 </ModMetaData>
