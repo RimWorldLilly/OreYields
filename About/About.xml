@@ -1,8 +1,8 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Ore Yields (Continued) by lilly</name>
-  <packageId>Mlie.OreYields</packageId>
-  <author>Neceros</author>
+  <name>Ore Yields (Lilly Edition)</name>
+  <packageId>lilly.oreyields</packageId>
+  <author>Lilly</author>
   <url>https://github.com/RimWorldLilly/OreYields</url>
   <supportedVersions>
     <li>1.7</li>
@@ -18,45 +18,18 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>[b]Ore Yields (Continued)[/b] lets you configure the amount of material produced when mining resource rocks and the mass of the resulting materials.
+  <description>Ore Yields (Lilly Edition) lets you configure the amount of material produced when mining resource rocks and the mass of the resulting materials.
 
-This is a continuation based on [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2036872981]Neceros' original Ore Yields[/url], updated with permission.
+Features:
+- Configure a mining-yield multiplier for each resource-rock definition recognized by RimWorld, including resource rocks added by other mods.
+- Configure a mass multiplier for each material produced by those resource rocks.
+- Adjust settings independently for each resource rock and material.
+- Use sliders or numeric input fields to set multipliers.
 
-[b]Features[/b]
-[list]
-[*] Set a mining-yield multiplier for each resource-rock definition recognized by RimWorld, including resource rocks added by other mods.
-[*] Set a mass multiplier for each material produced by those resource rocks.
-[*] Uses Harmony postfixes to apply the changes while preserving the original game methods.
-[*] The final mining yield remains affected by normal game factors, including the storyteller and the miner's Mining skill.
-[/list]
+The final mining yield remains affected by normal game factors, including the storyteller and the miner's Mining skill.
 
-[b]Mod settings[/b]
-The settings window contains separate sections for mining yield and material mass. Each item has a slider and a numeric input field immediately to its right.
+This edition is based on the original Ore Yields mod by Neceros and the continued work distributed by Mlie. Original authorship and copyright notices are retained in the repository license.
 
-[list]
-[*] Mining-yield multiplier: 0.00 to 100.00; default 1.00.
-[*] Material-mass multiplier: 0.01 to 100.00; default 1.00.
-[*] Numeric input is clamped to the same range as its slider.
-[*] Reset: sets all multipliers in the current section to 1.00 (vanilla).
-[*] +10%: adds 0.10 to every multiplier in the current section.
-[*] +100%: adds 1.00 to every multiplier in the current section.
-[*] -10%: multiplies every current multiplier in the section by 0.90.
-[*] -100%: sets mining-yield multipliers to 0.00 and material-mass multipliers to the minimum 0.01.
-[/list]
-
-The increase buttons add fixed amounts to the multipliers; they do not multiply the current values by 1.10 or 2.00. The -100% button sets mining yield to 0.00 and material mass to its minimum of 0.01, since zero mass is not allowed.
-
-[b]한국어 설명[/b]
-채굴 산출량 배율은 0.00~100.00배, 채굴 재료 무게 배율은 0.01~100.00배까지 설정할 수 있습니다. 각 슬라이더 오른쪽 숫자 입력칸에 값을 직접 입력할 수도 있습니다. 직접 입력한 값은 슬라이더와 동일한 범위로 제한됩니다.
-
-초기화는 1.00배로 되돌립니다. +10%는 0.10, +100%는 1.00을 현재 배율에 더하며, -10%는 현재 배율에 0.90을 곱합니다. -100%는 산출량을 0.00배로, 무게를 최소값인 0.01배로 설정합니다.
-
-[b]Compatibility[/b]
-RimWorld 1.7 only. Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony 3.0[/url].
-
-[b]Links[/b]
-[url=https://github.com/RimWorldLilly/OreYields]GitHub repository[/url] | [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2374350066]Steam Workshop[/url]
-
-[i]MIT License; Copyright (c) 2020 Billy Barnes. Original mod by Neceros.[/i]</description>
+Requires Harmony 3.0 for RimWorld 1.7.</description>
   <modVersion IgnoreIfNoMatchingField="True">1.7.55</modVersion>
 </ModMetaData>
