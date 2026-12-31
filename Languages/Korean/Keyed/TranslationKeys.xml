@@ -16,4 +16,11 @@
   <OYDecreaseByHundred>-100%</OYDecreaseByHundred>
   <OYModVersionLabel>설치된 모드 버전: {0}</OYModVersionLabel>
   <OYNumericInputHelp>각 슬라이더 오른쪽 숫자 입력칸에 값을 직접 입력할 수 있습니다.</OYNumericInputHelp>
+  <OY_TuningLimits>배율 한계 및 일괄 조정 설정</OY_TuningLimits>
+  <OY_MaxYieldMultiplier>최대 채굴 산출량 배율</OY_MaxYieldMultiplier>
+  <OY_MaxMassMultiplier>최대 재료 무게 배율</OY_MaxMassMultiplier>
+  <OY_MinimumMassMultiplier>최소 재료 무게 배율</OY_MinimumMassMultiplier>
+  <OY_SmallIncreaseStep>소폭 증가 단위</OY_SmallIncreaseStep>
+  <OY_LargeIncreaseStep>대폭 증가 단위</OY_LargeIncreaseStep>
+  <OY_BulkDecreaseRatio>일괄 감소 후 남길 비율: {0}%</OY_BulkDecreaseRatio>
 </LanguageData>
