@@ -11,11 +11,21 @@ namespace YieldPatch;
 /// </summary>
 internal class YieldPatchSettings : ModSettings
 {
-    private const float MaxYieldValue = 100f;
-    private const float MaxMassValue = 100f;
 
     public const float BaseValue = 1f;
-    private const float LowValue = 0.01f;
+    public float MaxYieldMultiplier = 100f;
+    public float MaxMassMultiplier = 100f;
+    public float MinimumMassMultiplier = 0.01f;
+    public float SmallIncreaseStep = 0.1f;
+    public float LargeIncreaseStep = 1f;
+    public float BulkDecreaseRatio = 0.9f;
+
+    private string maxYieldBuffer = string.Empty;
+    private string maxMassBuffer = string.Empty;
+    private string minimumMassBuffer = string.Empty;
+    private string smallStepBuffer = string.Empty;
+    private string largeStepBuffer = string.Empty;
+    private string decreaseRatioBuffer = string.Empty;
     private static Vector2 scrollPosition = Vector2.zero;
     private readonly Dictionary<string, string> modifiedThingsValueBuffers = new();
     private readonly Dictionary<string, string> modifiedMassValueBuffers = new();
@@ -39,6 +49,21 @@ internal class YieldPatchSettings : ModSettings
             ref modifiedThingsKeys, ref modifiedThingsValues);
         Scribe_Collections.Look(ref ModifiedMass, "modifiedMass", LookMode.Value, LookMode.Value,
             ref modifiedMassKeys, ref modifiedMassValues);
+        Scribe_Values.Look(ref MaxYieldMultiplier, "maxYieldMultiplier", 100f);
+        Scribe_Values.Look(ref MaxMassMultiplier, "maxMassMultiplier", 100f);
+        Scribe_Values.Look(ref MinimumMassMultiplier, "minimumMassMultiplier", 0.01f);
+        Scribe_Values.Look(ref SmallIncreaseStep, "smallIncreaseStep", 0.1f);
+        Scribe_Values.Look(ref LargeIncreaseStep, "largeIncreaseStep", 1f);
+        Scribe_Values.Look(ref BulkDecreaseRatio, "bulkDecreaseRatio", 0.9f);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            MaxYieldMultiplier = Mathf.Clamp(MaxYieldMultiplier, 1f, 10000f);
+            MaxMassMultiplier = Mathf.Clamp(MaxMassMultiplier, 1f, 10000f);
+            MinimumMassMultiplier = Mathf.Clamp(MinimumMassMultiplier, 0.0001f, MaxMassMultiplier);
+            SmallIncreaseStep = Mathf.Clamp(SmallIncreaseStep, 0.01f, 1000f);
+            LargeIncreaseStep = Mathf.Clamp(LargeIncreaseStep, 0.01f, 1000f);
+            BulkDecreaseRatio = Mathf.Clamp(BulkDecreaseRatio, 0f, 0.99f);
+        }
     }
 
     private static float DrawMultiplierRow(
@@ -69,6 +94,32 @@ internal class YieldPatchSettings : ModSettings
         return value;
     }
 
+    private static void DrawNumericOption(
+        Listing_Standard listing,
+        string label,
+        ref float value,
+        ref string buffer,
+        float minimum,
+        float maximum)
+    {
+        listing.Label(label + ": " + value.ToString("0.####"));
+        Rect row = listing.GetRect(30f);
+        const float inputWidth = 90f;
+        const float gap = 8f;
+        Rect sliderRect = new Rect(row.x, row.y, row.width - inputWidth - gap, row.height);
+        Rect inputRect = new Rect(row.xMax - inputWidth, row.y, inputWidth, row.height);
+
+        float previous = value;
+        value = Widgets.HorizontalSlider(sliderRect, value, minimum, maximum, roundTo: 0.01f);
+        if (!Mathf.Approximately(value, previous))
+            buffer = value.ToString("0.####");
+        if (string.IsNullOrEmpty(buffer))
+            buffer = value.ToString("0.####");
+
+        Widgets.TextFieldNumeric<float>(inputRect, ref value, ref buffer, minimum, maximum);
+        value = Mathf.Clamp(value, minimum, maximum);
+    }
+
     private static void UpdateValueBuffers(
         Dictionary<string, float> values,
         Dictionary<string, string> valueBuffers)
@@ -84,10 +135,24 @@ internal class YieldPatchSettings : ModSettings
         var keys = ModifiedThings.Keys.ToList();
         keys.Reverse();
         var rect = new Rect(inRect.x, inRect.y, inRect.width, inRect.height);
-        var rect2 = new Rect(0f, 0f, inRect.width - 30f, 500 + (keys.Count * 60));
+        var rect2 = new Rect(0f, 0f, inRect.width - 30f, 760 + ((ModifiedThings.Count + ModifiedMass.Count) * 60));
         Widgets.BeginScrollView(rect, ref scrollPosition, rect2);
         var listingStandard = new Listing_Standard();
         listingStandard.Begin(rect2);
+        listingStandard.Label("OY_TuningLimits".Translate());
+        DrawNumericOption(listingStandard, "OY_MaxYieldMultiplier".Translate(), ref MaxYieldMultiplier,
+            ref maxYieldBuffer, 1f, 10000f);
+        DrawNumericOption(listingStandard, "OY_MaxMassMultiplier".Translate(), ref MaxMassMultiplier,
+            ref maxMassBuffer, 1f, 10000f);
+        DrawNumericOption(listingStandard, "OY_MinimumMassMultiplier".Translate(), ref MinimumMassMultiplier,
+            ref minimumMassBuffer, 0.0001f, Math.Min(1f, MaxMassMultiplier));
+        DrawNumericOption(listingStandard, "OY_SmallIncreaseStep".Translate(), ref SmallIncreaseStep,
+            ref smallStepBuffer, 0.01f, 1000f);
+        DrawNumericOption(listingStandard, "OY_LargeIncreaseStep".Translate(), ref LargeIncreaseStep,
+            ref largeStepBuffer, 0.01f, 1000f);
+        DrawNumericOption(listingStandard, "OY_BulkDecreaseRatio".Translate(BulkDecreaseRatio * 100f),
+            ref BulkDecreaseRatio, ref decreaseRatioBuffer, 0f, 0.99f);
+        listingStandard.GapLine();
         listingStandard.Label("OYTitleOne".Translate());
         listingStandard.Label("OYTitleTwo".Translate());
         listingStandard.Label("OYTitleThree".Translate());
@@ -112,7 +177,7 @@ internal class YieldPatchSettings : ModSettings
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedThings[keys[num]] = Math.Min(MaxYieldValue, ModifiedThings[keys[num]] + 0.1f);
+                ModifiedThings[keys[num]] = Math.Min(MaxYieldMultiplier, ModifiedThings[keys[num]] + SmallIncreaseStep);
             }
 
             UpdateValueBuffers(ModifiedThings, modifiedThingsValueBuffers);
@@ -123,7 +188,7 @@ internal class YieldPatchSettings : ModSettings
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedThings[keys[num]] = Math.Min(MaxYieldValue, ModifiedThings[keys[num]] + 1f);
+                ModifiedThings[keys[num]] = Math.Min(MaxYieldMultiplier, ModifiedThings[keys[num]] + LargeIncreaseStep);
             }
 
             UpdateValueBuffers(ModifiedThings, modifiedThingsValueBuffers);
@@ -138,7 +203,7 @@ internal class YieldPatchSettings : ModSettings
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedThings[keys[num]] = Math.Max(0f, ModifiedThings[keys[num]] * 0.9f);
+                ModifiedThings[keys[num]] = Math.Max(0f, ModifiedThings[keys[num]] * BulkDecreaseRatio);
             }
 
             UpdateValueBuffers(ModifiedThings, modifiedThingsValueBuffers);
@@ -163,7 +228,7 @@ internal class YieldPatchSettings : ModSettings
                 keys[num],
                 ModifiedThings[keys[num]],
                 0f,
-                MaxYieldValue,
+                MaxYieldMultiplier,
                 $"{thing.label.CapitalizeFirst()}: {Math.Round(thing.building.mineableYield * ModifiedThings[keys[num]], 0)}",
                 modifiedThingsValueBuffers);
         }
@@ -193,7 +258,7 @@ internal class YieldPatchSettings : ModSettings
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedMass[keys[num]] = Math.Min(MaxMassValue, ModifiedMass[keys[num]] + 0.1f);
+                ModifiedMass[keys[num]] = Math.Min(MaxMassMultiplier, ModifiedMass[keys[num]] + SmallIncreaseStep);
             }
 
             UpdateValueBuffers(ModifiedMass, modifiedMassValueBuffers);
@@ -204,7 +269,7 @@ internal class YieldPatchSettings : ModSettings
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedMass[keys[num]] = Math.Min(MaxMassValue, ModifiedMass[keys[num]] + 1f);
+                ModifiedMass[keys[num]] = Math.Min(MaxMassMultiplier, ModifiedMass[keys[num]] + LargeIncreaseStep);
             }
 
             UpdateValueBuffers(ModifiedMass, modifiedMassValueBuffers);
@@ -219,7 +284,7 @@ internal class YieldPatchSettings : ModSettings
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedMass[keys[num]] = Math.Max(LowValue, ModifiedMass[keys[num]] * 0.9f);
+                ModifiedMass[keys[num]] = Math.Max(MinimumMassMultiplier, ModifiedMass[keys[num]] * BulkDecreaseRatio);
             }
 
             UpdateValueBuffers(ModifiedMass, modifiedMassValueBuffers);
@@ -230,7 +295,7 @@ internal class YieldPatchSettings : ModSettings
         {
             for (var num = keys.Count - 1; num >= 0; num--)
             {
-                ModifiedMass[keys[num]] = LowValue;
+                ModifiedMass[keys[num]] = MinimumMassMultiplier;
             }
 
             UpdateValueBuffers(ModifiedMass, modifiedMassValueBuffers);
@@ -243,9 +308,9 @@ internal class YieldPatchSettings : ModSettings
                 listingStandard.GetRect(35f),
                 keys[num],
                 ModifiedMass[keys[num]],
-                LowValue,
-                MaxMassValue,
-                $"{thing.label.CapitalizeFirst()}: {Math.Max(LowValue / 10, thing.BaseMass)}",
+                MinimumMassMultiplier,
+                MaxMassMultiplier,
+                $"{thing.label.CapitalizeFirst()}: {Math.Max(MinimumMassMultiplier / 10f, thing.BaseMass)}",
                 modifiedMassValueBuffers);
         }
 
