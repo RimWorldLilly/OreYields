@@ -16,4 +16,11 @@
   <OYDecreaseByHundred>-100%</OYDecreaseByHundred>
   <OYModVersionLabel>Installed mod-version: {0}</OYModVersionLabel>
   <OYNumericInputHelp>Enter a value directly in the numeric field to the right of each slider.</OYNumericInputHelp>
+  <OY_TuningLimits>Multiplier limits and bulk adjustment</OY_TuningLimits>
+  <OY_MaxYieldMultiplier>Maximum mining-yield multiplier</OY_MaxYieldMultiplier>
+  <OY_MaxMassMultiplier>Maximum material-mass multiplier</OY_MaxMassMultiplier>
+  <OY_MinimumMassMultiplier>Minimum material-mass multiplier</OY_MinimumMassMultiplier>
+  <OY_SmallIncreaseStep>Small increase step</OY_SmallIncreaseStep>
+  <OY_LargeIncreaseStep>Large increase step</OY_LargeIncreaseStep>
+  <OY_BulkDecreaseRatio>Remaining value after bulk decrease: {0}%</OY_BulkDecreaseRatio>
 </LanguageData>
