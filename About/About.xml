@@ -47,5 +47,5 @@ Ore Yields는 광맥별 채굴 산출량과 채굴 재료별 무게를 개별 �
 - Original mod author: Neceros.
 - Continued work: Mlie.
 - This is a separately packaged Lilly Edition. See LICENSE.md for the retained MIT notices and terms.</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.7.69</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.7.72</modVersion>
 </ModMetaData>
