@@ -145,7 +145,7 @@ internal class YieldPatchSettings : ModSettings
         DrawNumericOption(listingStandard, "OY_MaxMassMultiplier".Translate(), ref MaxMassMultiplier,
             ref maxMassBuffer, 1f, 10000f);
         DrawNumericOption(listingStandard, "OY_MinimumMassMultiplier".Translate(), ref MinimumMassMultiplier,
-            ref minimumMassBuffer, 0.0001f, Math.Min(1f, MaxMassMultiplier));
+            ref minimumMassBuffer, 0.0001f, MaxMassMultiplier);
         DrawNumericOption(listingStandard, "OY_SmallIncreaseStep".Translate(), ref SmallIncreaseStep,
             ref smallStepBuffer, 0.01f, 1000f);
         DrawNumericOption(listingStandard, "OY_LargeIncreaseStep".Translate(), ref LargeIncreaseStep,
