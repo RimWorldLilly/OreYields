@@ -9,6 +9,6 @@ public static class OrePatch_Harmony
 {
     static OrePatch_Harmony()
     {
-        new Harmony("Mlie.OreYields").PatchAll(Assembly.GetExecutingAssembly());
+        new Harmony("Lilly.OreYields").PatchAll(Assembly.GetExecutingAssembly());
     }
 }
